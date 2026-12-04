@@ -9,7 +9,7 @@ O aplicativo do cliente faz parte de um conjunto integrado:
 - **Meu Delivery** — O aplicativo voltado ao cliente para navegar por lojas e fazer pedidos.
 - **Meu Delivery Provedor** — O painel voltado para a loja, destinado ao recebimento e gerenciamento de pedidos e à manutenção do catálogo de produtos.
 - **SaaS Dashboard** — o painel de gerenciamento e monitoramento do ecossistema.
-- **My Delivery Server** — a API central que conecta as aplicações, autentica os usuários e disponibiliza dados e serviços compartilhados.
+- **Meu Delivery Server** — a API central que conecta as aplicações, autentica os usuários e disponibiliza dados e serviços compartilhados.
 
 Os clientes navegam por lojas e produtos por meio da API. Os pedidos são registrados pelo servidor e disponibilizados ao Meu Delivery Provedor. O painel de controle (Dashboard) complementa o ecossistema com funcionalidades de gestão e monitoramento.
 
