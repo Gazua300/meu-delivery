@@ -15,8 +15,6 @@ export interface GlobalStateContextType {
     getAllOrders: () => Promise<void>
     cart: Order[]
     setCart: Dispatch<SetStateAction<Order[]>>
-    allFieldsFilled: boolean
-    setAllFieldsFilled: Dispatch<SetStateAction<boolean>>
 }
 
 type GlobalStateProps = {
@@ -39,7 +37,6 @@ const getAuthHeaders = ()=>{
 
 export const GlobalState = ({ children }:GlobalStateProps)=>{
     const [cart, setCart] = useState<Order[]>([])
-    const [allFieldsFilled, setAllFieldsFilled] = useState<boolean>(false)
     const [user, setUser] = useState<User>({
         id: '',
         username: '',
@@ -109,9 +106,7 @@ export const GlobalState = ({ children }:GlobalStateProps)=>{
             cart,
             setCart,
             user,
-            setUser,
-            allFieldsFilled,
-            setAllFieldsFilled
+            setUser
         }}>
             {children}
         </Context.Provider>
@@ -122,7 +117,7 @@ export const GlobalState = ({ children }:GlobalStateProps)=>{
 export const useGlobal = ()=>{
     const context = useContext(Context)
     if(!context){
-        throw new Error('useGlobal must be used within a GlobalState provider')
+        throw new Error('O useGlobal deve ser utilizado dentro de um provedor GlobalState.')
     }
     return context
 }

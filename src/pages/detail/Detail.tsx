@@ -1,14 +1,13 @@
 import {
     type ChangeEvent,
     type FC,
-    useContext,
     useEffect,
     useState,
     useRef,
     useMemo
 } from 'react'
 import { useNavigate } from 'react-router-dom'
-import Context,  { type GlobalStateContextType } from '../../global/Context'
+import { useGlobal } from '../../global/Context'
 import Header from '../../components/Header'
 import { IoPersonOutline, IoMenuOutline } from 'react-icons/io5'
 import { AiOutlineLogin } from "react-icons/ai"
@@ -33,7 +32,7 @@ type GroupedProducts = {
 const Detail:FC = ()=>{
     const navigate = useNavigate()
     const productsRef = useRef<HTMLDivElement | null>(null)
-    const { getAllOrders } = useContext(Context) as GlobalStateContextType
+    const { getAllOrders } = useGlobal()
     const token = localStorage.getItem('token')
     const providerId = sessionStorage.getItem('providerId')
     const [isNavigationOpen, setIsNavigationOpen] = useState<boolean>(false)

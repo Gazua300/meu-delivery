@@ -458,18 +458,18 @@ const Cart:FC = ()=>{
     const notifyViaWhatsApp = ()=>{
         if(!selectedRestaurant || selectedOrders.length === 0) return
 
-        const orderDetails = selectedOrders.map(item=>
-            `${item.quantity} x ${item.product} - $${Number(item.price).toFixed(2)}`
-        ).join('\n')
+        const providerPhone = `55${selectedRestaurant.phone.replace(/\D/g, '')}`
+        const providerAppUrl = import.meta.env.VITE_PROVIDER_APP_URL.replace(/\/+$/, '')
+        const overLinks = selectedOrders.map(order =>
+            `Pedido #${order.id.slice(0, 8)}: ${providerAppUrl}/orders?orderId=${encodeURIComponent(order.id)}`
+        )
 
         const message =
-            `Pedido para ${selectedRestaurant.name}:\n\n${orderDetails}\n\n` +
-            `Total: R$ ${selectedTotal.toFixed(2)}\n\n` +
-            `Endereço: ${address}, ${number}\nCEP: ${cep}\nBairro: ${local}\n` +
-            `Referência: ${reference.trim()}\nContato: ${talkTo}`
+            'Olá! Registrei um pedido pelo Meu Delivery. Confira no painel do estabelecimento:\n\n' +
+            overLinks.join('\n')
 
         window.open(
-            `https://wa.me/${selectedRestaurant.phone}?text=${encodeURIComponent(message)}`,
+            `https://wa.me/${providerPhone}?text=${encodeURIComponent(message)}`,
             "_blank"
         )
     }
