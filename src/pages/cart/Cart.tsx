@@ -349,14 +349,28 @@ const Cart:FC = ()=>{
 
 
     const handlePixPayment = async()=>{
-        if(isProcessing || internalPaymentId) return
+        if(internalPaymentId){
+            alert(
+                'Já existe um pagamento Pix pendente. finalize-o primeiro para realizar os demais pagamentos.'
+            )
+            return
+        }
+        if(isProcessing) return
         setIsProcessing(true)
         setMethod('pix')
+
+        if(!selectedProviderId){
+            alert('Selecione um estabelecimento')
+            return
+        }
 
         try{
             const response = await axios.post(
                 `${BASE_URL}/orders/payment`,
-                { paymentMethodId: 'pix' },
+                {
+                    paymentMethodId: 'pix',
+                    providerId: selectedProviderId
+                },
                 { headers: { Authorization: token || '' } }
             )
 
@@ -424,7 +438,7 @@ const Cart:FC = ()=>{
     const handlePaymentCard = () => {
         if(method === 'pix' && status === 'pending' && internalPaymentId){
             alert(
-                'Há um pagamento Pix pendente. Aguarde a opção "Cancelar pedido", cancele o Pix e faça um novo pedido para pagar com cartão. O cancelamento expira o pedido e devolve os itens ao estoque.'
+                'Há um pagamento via Pix pendente. Cancele-o e realize o mesmo pedido, caso queira pagar com cartão.'
             )
             return
         }
@@ -594,6 +608,7 @@ const Cart:FC = ()=>{
                         setQrCode={setQrCode}
                         total={total}
                         token={token || ''}
+                        providerId={selectedProviderId}
                         getAllOrders={getAllOrders}
                     />
                 )}

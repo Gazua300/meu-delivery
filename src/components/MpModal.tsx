@@ -63,6 +63,7 @@ type MpModalProps = {
     total:number
     token:string
     getAllOrders:() => Promise<void>
+    providerId:string
 }
 
 const PUBLIC_KEY = import.meta.env.VITE_PUBLIC_KEY_TP
@@ -75,6 +76,7 @@ const MpModal:FC<MpModalProps> = ({
     setQrCode,
     total,
     token,
+    providerId,
     getAllOrders
 })=>{
     const [status, setStatus] = useState<string>('')
@@ -94,6 +96,7 @@ const MpModal:FC<MpModalProps> = ({
                 `${BASE_URL}/orders/payment`,
                 {
                     paymentMethodId: formData.payment_method_id,
+                    providerId,
                     token: formData.token,
                     issuerId: formData.issuer_id,
                     installments: formData.installments,

@@ -47,7 +47,10 @@ Crie um arquivo `.env` na raiz do projeto e defina a URL base para Meu Delivery 
 ```env
 VITE_BASE_URL=http://localhost:3003
 VITE_PUBLIC_KEY_TP=your_public_key
+VITE_PROVIDER_APP_URL=http://localhost:5174
 ```
+
+`VITE_PROVIDER_APP_URL` deve apontar para a URL base do Meu Delivery Provedor. Ela é usada para incluir no WhatsApp um link para o pedido no painel da loja; ajuste o valor caso o Provider esteja rodando em outra porta ou domínio.
 
 Inicie o aplicativo:
 
